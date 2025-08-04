@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AXON Premium</title>
+<style>
+    body {
+      margin: 0;
+      background: #000;
+      color: white;
+      font-family: 'Courier Prime', monospace;
+    }
+    .pixel-title {
+      font-size: 10px;
+      text-align: center;
+      color: white;
+      padding: 40px 10px 10px;
+      white-space: pre;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    .container {
+      padding: 20px;
+    }
+    .box {
+      background: #111;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #333;
+    }
+    .box h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .box p {
+      color: #ccc;
+      font-size: 14px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #ffffff, #dddddd);
+      color: #000;
+      font-weight: bold;
+      padding: 14px;
+      border-radius: 25px;
+      border: none;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 15px;
+      cursor: not-allowed;
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #111;
+      display: flex;
+      justify-content: space-around;
+      padding: 16px 0;
+      border-top: 1px solid #333;
+      font-size: 16px;
+    }
+    nav a {
+      background: #1a1a1a;
+      padding: 10px 20px;
+      border-radius: 25px;
+      color: #ccc;
+      text-decoration: none;
+    }
+    nav a.active {
+      background: white;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.pre-axon {
+  text-align: center;
+  font-family: monospace;
+  font-size: 14px;
+  color: white;
+  animation: fadeIn 1.5s ease-out;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+.container {
+  animation: slideUp 1s ease-out;
+}
+</style>
+</head>
+<body>
+<pre class="pre-axon">
+████─██─██─████─█──█
+█──█──███──█──█─██─█
+████───█───█──█─█─██
+█──█──███──█──█─█──█
+█──█─██─██─████─█──█
+</pre>
+
+
+<div class="container">
+<p style="text-align:center; color:#ccc;">Получите доступ ко всем возможностям с подпиской AXON Premium</p>
+<div class="box">
+<h2>190₽ в месяц</h2>
+<p>Максимальная мощность. Приоритетная очередь. Поддержка.</p>
+<button class="btn">Купить</button>
+</div>
+<div class="box">
+<h2>350₽ / 2 месяца</h2>
+<p>Скидка при оплате вперёд. Больше выгодных минут!</p>
+<button class="btn">Купить</button>
+</div>
+</div>
+<nav>
+<a class="active" href="index.html">Запуск</a>
+<a href="premium.html">Подписка</a>
+</nav>
+</body>
+</html>

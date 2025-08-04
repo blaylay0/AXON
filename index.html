@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AXON</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap');
+
+    body {
+      margin: 0;
+      background: #000;
+      font-family: 'Courier Prime', monospace;
+      color: white;
+    }
+    .pixel-title {
+      font-size: 10px;
+      text-align: center;
+      color: white;
+      padding: 40px 10px 10px;
+      white-space: pre;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .container {
+      padding: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      background: #111;
+      color: white;
+    }
+    .checkbox label {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .checkbox input {
+      accent-color: white;
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #ffffff, #dddddd);
+      color: black;
+      font-weight: bold;
+      padding: 16px;
+      border-radius: 30px;
+      border: none;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 20px;
+      display: none;
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #111;
+      display: flex;
+      justify-content: space-around;
+      padding: 16px 0;
+      border-top: 1px solid #333;
+      font-size: 16px;
+    }
+    nav a {
+      background: #1a1a1a;
+      padding: 10px 20px;
+      border-radius: 25px;
+      color: #ccc;
+      text-decoration: none;
+    }
+    nav a.active {
+      background: white;
+      color: black;
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -5px;
+      display: none;
+    }
+  </style>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.pre-axon {
+  text-align: center;
+  font-family: monospace;
+  font-size: 14px;
+  color: white;
+  animation: fadeIn 1.5s ease-out;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+.container {
+  animation: slideUp 1s ease-out;
+}
+</style>
+</head>
+<body>
+<pre class="pre-axon">
+████─██─██─████─█──█
+█──█──███──█──█─██─█
+████───█───█──█─█─██
+█──█──███──█──█─█──█
+█──█─██─██─████─█──█
+</pre>
+
+
+<div class="container">
+<label for="phone">Введите номер:</label>
+<input id="phone" oninput="validatePhone()" placeholder="+7..." type="text"/>
+<div class="error" id="phone-error">Номер должен начинаться с +7 и содержать 11 цифр.</div>
+<label for="minutes">Минут:</label>
+<input disabled="" id="minutes" type="number" value="60"/>
+<div class="checkbox">
+<label><input checked="" disabled="" type="checkbox"/> Мощный режим</label>
+</div>
+<button class="btn" id="start-btn" onclick="startAttack()">🚀 Запустить</button>
+</div>
+<nav>
+<a class="active" href="index.html">Запуск</a>
+<a href="premium.html">Подписка</a>
+</nav>
+<script>
+    function validatePhone() {
+      const phone = document.getElementById('phone').value;
+      const btn = document.getElementById('start-btn');
+      const error = document.getElementById('phone-error');
+      const isValid = /^\+7\d{10}$/.test(phone);
+      if (isValid) {
+        btn.style.display = 'block';
+        error.style.display = 'none';
+      } else {
+        btn.style.display = 'none';
+        if (phone.length > 0) {
+          error.style.display = 'block';
+        } else {
+          error.style.display = 'none';
+        }
+      }
+    }
+    function startAttack() {
+      alert("Атака запущена. Ожидайте...");
+    }
+  </script>
+</body>
+</html>
